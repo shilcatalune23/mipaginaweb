@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier Aurora · Modelos de vestidos para diseñar</title>
+  <meta name="description" content="Galería de modelos de vestidos para diseñar: elegí una silueta, cambiá colores, texturas, escote y manga, y descargá tu diseño en SVG o PNG.">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%238c4c56'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' fill='%23fbf6ef' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="marca">
+      <span class="logo" aria-hidden="true">A</span>
+      <div>
+        <h1>Atelier Aurora</h1>
+        <p>Modelos de vestidos para diseñar</p>
+      </div>
+    </div>
+    <nav class="filtros" id="filtros" aria-label="Filtrar modelos por categoría"></nav>
+  </header>
+
+  <main>
+
+    <section class="intro">
+      <h2>Doce modelos, infinitas versiones</h2>
+      <p>
+        Elegí un vestido, tocá <strong>Diseñar</strong> y jugá con la silueta, el largo,
+        el escote, la manga, la textura y el color. Cuando te guste, descargalo en
+        <strong>SVG</strong> (vectorial, se puede seguir editando) o en <strong>PNG</strong>
+        para imprimir o compartir.
+      </p>
+      <p class="pista" id="contador">Cargando modelos…</p>
+    </section>
+
+    <section class="galeria" id="galeria" aria-label="Modelos de vestidos"></section>
+
+  </main>
+
+  <footer class="pie">
+    <p>Atelier Aurora · Los vestidos son dibujos vectoriales hechos a medida: se pueden
+      ampliar sin perder nitidez y no necesitan internet.</p>
+    <p class="pie-chico">Todo se guarda en este navegador. Nada se envía a ningún servidor.</p>
+  </footer>
+
+  <!-- ---------------- Editor ---------------- -->
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="edTitulo">
+    <div class="panel">
+
+      <div class="panel-vista">
+        <div class="lienzo lienzo-grande" id="lienzoEditor"></div>
+        <h2 class="titulo-editor" id="edTitulo">Diseño</h2>
+        <p class="nota">Vista previa en vivo</p>
+      </div>
+
+      <div class="panel-controles">
+        <button type="button" class="cerrar" data-cerrar aria-label="Cerrar el editor">×</button>
+
+        <h2 class="rotulo">Personalizá tu vestido</h2>
+
+        <label class="campo">
+          <span>Nombre del diseño</span>
+          <input type="text" id="edNombre" maxlength="40" placeholder="Mi vestido soñado"
+                 autocomplete="off">
+        </label>
+
+        <div class="grupo">
+          <h3>Color</h3>
+          <div class="paleta" id="edPaleta"></div>
+          <label class="color-libre">
+            <span>Otro color</span>
+            <input type="color" id="edColor" value="#e4b8bf">
+          </label>
+        </div>
+
+        <div class="grupo">
+          <h3>Silueta</h3>
+          <div class="chips" id="edSilueta"></div>
+        </div>
+
+        <div class="grupo">
+          <h3>Largo</h3>
+          <div class="chips" id="edLargo"></div>
+        </div>
+
+        <div class="grupo">
+          <h3>Escote</h3>
+          <div class="chips" id="edEscote"></div>
+        </div>
+
+        <div class="grupo">
+          <h3>Manga</h3>
+          <div class="chips" id="edManga"></div>
+        </div>
+
+        <div class="grupo">
+          <h3>Textura</h3>
+          <div class="chips" id="edTextura"></div>
+        </div>
+
+        <div class="grupo grupo-botones">
+          <button type="button" class="boton boton-suave" id="btnAzar">Sorprendeme</button>
+          <button type="button" class="boton boton-suave" id="btnReiniciar">Modelo base</button>
+        </div>
+
+        <div class="grupo grupo-descargas">
+          <button type="button" class="boton" id="btnGuardar">Guardar en mis diseños</button>
+          <button type="button" class="boton boton-borde" id="btnSvg">Descargar SVG</button>
+          <button type="button" class="boton boton-borde" id="btnPng">Descargar PNG</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/vestidos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
