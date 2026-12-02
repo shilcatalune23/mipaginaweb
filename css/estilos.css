@@ -18,6 +18,10 @@
 
 * { box-sizing: border-box; }
 
+/* El atributo hidden debe ganarle a cualquier display de las clases:
+   sin esto, el editor quedaba abierto encima de la página al cargar. */
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; }
 
 body {
